@@ -1,0 +1,147 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id              String   @id @default(uuid())
+  title           String
+  bio             String
+  seHeroHeadline  String
+  seHeroSubhead   String
+  dsHeroHeadline  String
+  dsHeroSubhead   String
+  githubUrl       String?
+  linkedinUrl     String?
+  kaggleUrl       String?
+  email           String?
+  location        String?
+  seResumeUrl     String?
+  dsResumeUrl     String?
+  updatedAt       DateTime @updatedAt
+}
+
+model Project {
+  id                  String   @id @default(uuid())
+  slug                String   @unique
+  title               String
+  subtitle            String
+  category            String   // "SOFTWARE_ENGINEERING" | "DATA_SCIENCE"
+  subCategory         String   // e.g. "Full Stack", "Distributed Systems", "Machine Learning", "NLP"
+  summary             String
+  content             String   // Detailed markdown description
+  coverImage          String
+  gallery             String?  // JSON stringified array of URLs
+  architectureDiagram String?  // SVG or URL or Markdown
+  demoUrl             String?
+  githubUrl           String?
+  datasetUrl          String?  // DS specific
+  kaggleUrl           String?  // DS specific
+  notebookUrl         String?  // DS specific
+  techStack           String   // Comma-separated or JSON string
+  metrics             String?  // JSON stringified DS metrics (Accuracy, F1, Confusion Matrix, etc)
+  challenges          String?  // JSON stringified array of {challenge, solution}
+  featured            Boolean  @default(false)
+  published           Boolean  @default(true)
+  views               Int      @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Skill {
+  id                String   @id @default(uuid())
+  name              String
+  category          String   // "Frontend", "Backend", "Machine Learning", "Database", "DevOps", "Data Science"
+  track             String   // "SOFTWARE_ENGINEERING" | "DATA_SCIENCE" | "BOTH"
+  confidenceLevel   Int      // 1 - 100
+  yearsOfExperience Float
+  icon              String?  // Lucide icon name
+  displayOrder      Int      @default(0)
+  createdAt         DateTime @default(now())
+}
+
+model Experience {
+  id           String   @id @default(uuid())
+  company      String
+  position     String
+  type         String   // "WORK" | "EDUCATION" | "AWARD"
+  track        String   // "SOFTWARE_ENGINEERING" | "DATA_SCIENCE" | "BOTH"
+  startDate    String
+  endDate      String?
+  isCurrent    Boolean  @default(false)
+  description  String
+  achievements String?  // JSON string array
+  techStack    String?  // Comma-separated
+  createdAt    DateTime @default(now())
+}
+
+model Certificate {
+  id            String   @id @default(uuid())
+  title         String
+  issuer        String
+  issueDate     String
+  credentialUrl String?
+  pdfUrl        String?
+  thumbnailUrl  String?
+  category      String   // "SOFTWARE_ENGINEERING" | "DATA_SCIENCE"
+  createdAt     DateTime @default(now())
+}
+
+model Blog {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  content     String
+  category    String   // "Software Engineering", "Data Science", "AI", "Career"
+  tags        String   // Comma-separated
+  readTime    String   // e.g. "5 min read"
+  coverImage  String
+  published   Boolean  @default(true)
+  views       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String
+  content   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(uuid())
+  type      String   // "PAGE_VIEW" | "RESUME_DOWNLOAD" | "PROJECT_VIEW"
+  path      String
+  meta      String?  // JSON string
+  ipHash    String?
+  country   String?  @default("United States")
+  createdAt DateTime @default(now())
+}
+
+model Resume {
+  id        String   @id @default(uuid())
+  title     String
+  track     String   // "SOFTWARE_ENGINEERING" | "DATA_SCIENCE"
+  fileUrl   String
+  version   String
+  updatedAt DateTime @updatedAt
+}
